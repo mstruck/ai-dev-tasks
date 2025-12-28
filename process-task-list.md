@@ -4,7 +4,7 @@ Guidelines for managing task lists in markdown files to track progress on comple
 
 ## Task Implementation
 - **One sub-task at a time:** Do **NOT** start the next sub‑task until you ask the user for permission and they say "yes" or "y"
-- **Completion protocol:**  
+- **Completion protocol:**
   1. When you finish a **sub‑task**, immediately mark it as completed by changing `[ ]` to `[x]`.
   2. If **all** subtasks underneath a parent task are now `[x]`, follow this sequence:
     - **First**: Run the full test suite (`pytest`, `npm test`, `bin/rails test`, etc.)
@@ -22,6 +22,44 @@ Guidelines for managing task lists in markdown files to track progress on comple
         ```
   3. Once all the subtasks are marked completed and changes have been committed, mark the **parent task** as completed.
 - Stop after each sub‑task and wait for the user's go‑ahead.
+
+## Phase Transition Checklists
+
+When completing each major phase in the 4-phase workflow, verify the following before proceeding:
+
+### After Phase 1: Synthetic Data
+Before moving to UI development, confirm:
+- [ ] TypeScript types/interfaces are defined and exported
+- [ ] Synthetic data fixtures are created with realistic values
+- [ ] Data covers all UI states (normal, empty, error, loading scenarios)
+- [ ] Edge cases are represented (long strings, empty arrays, null values)
+- [ ] Data can be imported by components (exports are correct)
+
+### After Phase 2: UI with Synthetic Data
+Before moving to backend implementation, confirm:
+- [ ] All PRD user stories are implemented visually
+- [ ] UI renders correctly with synthetic data
+- [ ] User interactions work (with mock/placeholder handlers)
+- [ ] Component tests pass using synthetic data
+- [ ] Loading and empty states are implemented
+- [ ] Error state UI is in place (even if not triggered yet)
+
+### After Phase 3: Backend Implementation
+Before connecting UI to backend, confirm:
+- [ ] API endpoints match the data shape UI expects
+- [ ] Database schema supports all required fields
+- [ ] Validation and business logic are implemented
+- [ ] Backend tests pass
+- [ ] API responses match synthetic data structure
+
+### After Phase 4: Integration Complete
+Final verification before marking feature complete:
+- [ ] Synthetic data imports are removed from production code
+- [ ] UI fetches from real API endpoints
+- [ ] Error handling works end-to-end
+- [ ] Loading states display correctly during API calls
+- [ ] Integration/E2E tests pass
+- [ ] Synthetic data retained for test suites (if applicable)
 
 ## Task List Maintenance
 
@@ -41,7 +79,8 @@ When working with task lists, the AI must:
 2. Follow the completion protocol:
    - Mark each finished **sub‑task** `[x]`.
    - Mark the **parent task** `[x]` once **all** its subtasks are `[x]`.
-3. Add newly discovered tasks.
-4. Keep "Relevant Files" accurate and up to date.
-5. Before starting work, check which sub‑task is next.
-6. After implementing a sub‑task, update the file and then pause for user approval.
+3. **Verify phase transition checklists** when completing a phase before moving to the next.
+4. Add newly discovered tasks.
+5. Keep "Relevant Files" accurate and up to date.
+6. Before starting work, check which sub‑task is next.
+7. After implementing a sub‑task, update the file and then pause for user approval.

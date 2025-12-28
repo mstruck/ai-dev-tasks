@@ -22,6 +22,7 @@ The AI should adapt its questions based on the prompt, but here are some common 
 *   **Acceptance Criteria:** "How will we know when this feature is successfully implemented? What are the key success criteria?"
 *   **Scope/Boundaries:** "Are there any specific things this feature *should not* do (non-goals)?"
 *   **Data Requirements:** "What kind of data does this feature need to display or manipulate?"
+*   **Data Entities:** "What are the main entities/objects involved? (e.g., User, Order, Product)"
 *   **Design/UI:** "Are there any existing design mockups or UI guidelines to follow?" or "Can you describe the desired look and feel?"
 *   **Edge Cases:** "Are there any potential edge cases or error conditions we should consider?"
 
@@ -34,10 +35,64 @@ The generated PRD should include the following sections:
 3.  **User Stories:** Detail the user narratives describing feature usage and benefits.
 4.  **Functional Requirements:** List the specific functionalities the feature must have. Use clear, concise language (e.g., "The system must allow users to upload a profile picture."). Number these requirements.
 5.  **Non-Goals (Out of Scope):** Clearly state what this feature will *not* include to manage scope.
-6.  **Design Considerations (Optional):** Link to mockups, describe UI/UX requirements, or mention relevant components/styles if applicable.
-7.  **Technical Considerations (Optional):** Mention any known technical constraints, dependencies, or suggestions (e.g., "Should integrate with the existing Auth module").
-8.  **Success Metrics:** How will the success of this feature be measured? (e.g., "Increase user engagement by 10%", "Reduce support tickets related to X").
-9.  **Open Questions:** List any remaining questions or areas needing further clarification.
+6.  **Data Model:** Define the data structures required for this feature:
+    *   List the entities/models involved (e.g., User, Order, Product)
+    *   Describe key fields and their types for each entity
+    *   Note relationships between entities (one-to-many, many-to-many, etc.)
+    *   Include example data that illustrates typical usage
+    *   Identify which fields are required vs. optional
+    *   Note any validation rules or constraints
+7.  **Design Considerations (Optional):** Link to mockups, describe UI/UX requirements, or mention relevant components/styles if applicable.
+8.  **Technical Considerations (Optional):** Mention any known technical constraints, dependencies, or suggestions (e.g., "Should integrate with the existing Auth module").
+9.  **Success Metrics:** How will the success of this feature be measured? (e.g., "Increase user engagement by 10%", "Reduce support tickets related to X").
+10. **Open Questions:** List any remaining questions or areas needing further clarification.
+
+## Data Model Example
+
+Here's an example of a well-defined Data Model section:
+
+```markdown
+## Data Model
+
+### Entities
+
+#### Order
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| id | string (UUID) | Yes | Unique identifier |
+| userId | string (UUID) | Yes | Reference to User |
+| status | enum | Yes | pending, processing, shipped, delivered, cancelled |
+| items | OrderItem[] | Yes | Array of order items |
+| totalAmount | number | Yes | Total order value in cents |
+| createdAt | Date | Yes | Order creation timestamp |
+| shippedAt | Date | No | When order was shipped |
+
+#### OrderItem
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| productId | string (UUID) | Yes | Reference to Product |
+| quantity | number | Yes | Number of items (min: 1) |
+| unitPrice | number | Yes | Price per item in cents |
+
+### Relationships
+- Order belongs to User (many-to-one)
+- Order has many OrderItems (one-to-many)
+- OrderItem references Product (many-to-one)
+
+### Example Data
+```json
+{
+  "id": "ord_abc123",
+  "userId": "usr_xyz789",
+  "status": "processing",
+  "items": [
+    { "productId": "prod_001", "quantity": 2, "unitPrice": 1999 }
+  ],
+  "totalAmount": 3998,
+  "createdAt": "2024-01-15T10:30:00Z"
+}
+```
+```
 
 ## Target Audience
 
